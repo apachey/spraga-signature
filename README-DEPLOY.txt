@@ -2,10 +2,17 @@ SPRAGA EMAIL SIGNATURE GENERATOR
 
 ONE-TIME SETUP (administrator only)
 1. Deploy this repository to Vercel with Node.js 24. Install dependencies with npm ci and build with npm run build. vercel.json serves public/ plus the /api/signature-image function. A static-only host cannot render the protected signatures.
-2. Open the public HTTPS URL and make sure all fourteen theme/invert combinations render correctly.
+2. Open the public HTTPS URL and make sure all nine version 2 combinations (four Brand/Accent pairs x invert, plus Transparent / Amber) render correctly for at least two markets.
 3. Copy a signature and paste into Gmail Settings -> See all settings -> Signature. Save changes.
 4. Send real test emails to Gmail (web, iOS and Android), Apple Mail and Outlook. Review images, dimensions, text contrast and links in both light and dark mode, especially in the app where a problem was reported.
 5. Share only the published generator URL with the team. Team users enter details, click Copy signature and paste.
+
+VERSION 2 (current generator)
+* Themes: Nectar / Pit, Husk / Greeny, Zest / Greeny, Husk / Umber (Brand and Accent pairs with at least 4.5:1 contrast) and Transparent / Amber (no background; reads on light and dark mail). Colour names follow the Spraga guidelines.
+* Markets: the website and Instagram depend on the market chosen in the generator; LinkedIn is shared. Edit COUNTRIES in signature-config.js when a market gets its own address. Until then, the French address is used. Labels must be uppercase handles (A-Z, 0-9, @ . _ -), up to 40 characters.
+* Contact icons were generated in Magnific with the same recipe as the guideline icons, then vectorized (tools/contact-icons/). Rebuild the 16 px masks with python3 tools/make-v2-icons.py --force.
+* Headings use Seriguela Bold as SVG outlines (tools/seriguela-svg.py). The font file is licensed to Spraga but is not stored in this repository.
+* Version 1 (flavour themes) still renders unchanged for signatures installed before version 2; it is no longer offered in the generator.
 
 IMPORTANT
 * Don't give the team index.html or a local file:// link. Images in received email require publicly accessible HTTPS URLs.
@@ -29,5 +36,5 @@ PRIORITY CLIENT CHECKS
 * Client behavior and workaround references: https://www.litmus.com/blog/the-ultimate-guide-to-dark-mode-for-email-marketers and https://www.hteumeuleu.com/2021/fixing-gmail-dark-mode-css-blend-modes/ . These describe email rendering, not proof that a pasted signature will retain every CSS property.
 
 DEVELOPMENT CHECKS
-* npm test exercises the actual PNG handler for all 14 palettes, checks exact foreground/background pixels and slice joins, validates input limits, and checks deterministic images, cache headers, conditional requests and HEAD.
+* npm test exercises the actual PNG handler for all 14 version 1 palettes and all version 2 themes (including transparent), checks contrast, market links and label validation, checks exact foreground/background pixels and slice joins, validates input limits, and checks deterministic images, cache headers, conditional requests and HEAD.
 * npm run build copies the generator and original assets into public/. Keep package-lock.json and the bundled font license when deploying.

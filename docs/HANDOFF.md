@@ -15,7 +15,17 @@ _Last updated: 2026-12-04._
 - Branch `claude/festive-meitner-3ebs38` has had `origin/main` merged into it (no rewrite) and contains only this file on top of `main`.
 - `README-DEPLOY.txt` on `main` already describes 14 combinations and the dark-mode/PNG approach.
 
-## Verified on 2026-12-04
+## Version 2 (branch `claude/festive-meitner-3ebs38`, 2026-12-04)
+- Spec: `docs/SPEC-v2.md`. `IMAGE_VERSION = "2"`; v1 renderer and all v1 assets untouched (98/98 slices byte-identical to before).
+- `signature-config.js`: `THEMES_V2` (guideline colour names), `COUNTRIES` + `countryLinks()` (France fallback), `LINKEDIN`.
+- Renderer v2: Inter (Medium/SemiBold, OFL, `fonts/`), recoloured logos (`tools/make-v2-logos.py`), Magnific contact icons as tinted masks
+  (`assets/v2-contact-*.png`, `tools/make-v2-icons.py`, vector masters in `tools/contact-icons/`), `t` = market label for website/Instagram.
+- Page: white, Greeny/Husk, Seriguela headings as SVG outlines (`tools/seriguela-svg.py`, font not in repo), market select,
+  theme cards from `THEMES_V2`, Invert disabled for Transparent, light/dark mail preview toggle; market/theme remembered in localStorage.
+- `npm test`: 6/6 (v1 frozen + v2 colours, icons, contrast, market links, label validation). Playwright desktop 1360 and iPhone 13: no errors, no 4xx, no horizontal scroll.
+- Still open: market addresses for DE site, UA Instagram, CZ/PT/ES; real mail-client checks (see below).
+
+## Verified on 2026-12-04 (version 1, production)
 - `npm ci`, `npm test` (3/3 pass), `npm run build` locally.
 - Production `index.html` is byte-identical to `main`.
 - All 78 files in `assets/` return 200 on production (old 100px logos, `*-logo-448.png`, mint/mango/peach).
