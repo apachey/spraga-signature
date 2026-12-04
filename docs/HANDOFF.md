@@ -15,7 +15,10 @@ _Last updated: 2026-12-04._
 - Branch `claude/festive-meitner-3ebs38` has had `origin/main` merged into it (no rewrite) and contains only this file on top of `main`.
 - `README-DEPLOY.txt` on `main` already describes 14 combinations and the dark-mode/PNG approach.
 
-## Version 2 (branch `claude/festive-meitner-3ebs38`, 2026-12-04)
+## Version 2 (merged to `main` and live in production, 2026-12-04, merge `0093587`)
+- Production checked after deploy: page serves v2, 63/63 v2 slices and 21/21 sampled v1 slices return 200, old assets intact,
+  real HTTPS copy puts 7 absolute v2 image URLs and the market links on the clipboard, no console errors.
+- Polish pass (axe 0 violations at 1440/320 px; Lighthouse a11y 100, best practices 100, performance 99, 276 KiB).
 - Spec: `docs/SPEC-v2.md`. `IMAGE_VERSION = "2"`; v1 renderer and all v1 assets untouched (98/98 slices byte-identical to before).
 - `signature-config.js`: `THEMES_V2` (guideline colour names), `COUNTRIES` + `countryLinks()` (France fallback), `LINKEDIN`.
 - Renderer v2: Inter (Medium/SemiBold, OFL, `fonts/`), recoloured logos (`tools/make-v2-logos.py`), Magnific contact icons as tinted masks

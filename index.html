@@ -1365,7 +1365,7 @@ svg {
       const links = countryLinks(selectedCountry);
       const missing = ["website", "instagram"].filter(kind => !country[kind]);
       el("sst-country-hint").textContent = "Your links: " + links.website.text + " · " + links.instagram.text
-        + (missing.length ? ". For now, the French " + missing.join(" and ") + " is used." : "");
+        + (missing.length ? ". For now, the French " + missing.map(kind => kind === "instagram" ? "Instagram" : kind).join(" and ") + " is used." : "");
       refreshPreview();
     }
 
