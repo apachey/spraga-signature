@@ -759,9 +759,6 @@ svg {
     align-items: start;
   }
   #spraga-signature-tool .sst-column { display: grid; gap: 24px; min-width: 0; }
-  /* The preview stays in view while the form and colours scroll past. */
-  #spraga-signature-tool .sst-column-preview { position: sticky; top: 24px; }
-  #spraga-signature-tool .sst-guide { grid-column: 1 / -1; }
   #spraga-signature-tool .sst-panel {
     min-width: 0;
     padding: 24px;
@@ -994,13 +991,22 @@ svg {
 
   #spraga-signature-tool .sst-guide-steps {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  #spraga-signature-tool .sst-guide-step { display: grid; gap: 8px; align-content: start; padding: 16px; background: var(--tint); border-radius: 16px; }
+  #spraga-signature-tool .sst-guide-step {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 2px 12px;
+    align-items: start;
+    padding: 12px 16px;
+    background: var(--tint);
+    border-radius: 14px;
+  }
+  #spraga-signature-tool .sst-guide-number { grid-row: span 2; }
   #spraga-signature-tool .sst-guide-number {
     display: grid;
     width: 28px;
@@ -1016,8 +1022,6 @@ svg {
 
   @media (max-width: 960px) {
     #spraga-signature-tool .sst-layout { grid-template-columns: minmax(0, 1fr); }
-    #spraga-signature-tool .sst-column-preview { position: static; }
-    #spraga-signature-tool .sst-guide-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
     #spraga-signature-tool { padding: 24px 16px 40px; }
@@ -1028,7 +1032,6 @@ svg {
     #spraga-signature-tool .sst-theme-grid { grid-template-columns: minmax(0, 1fr); }
     #spraga-signature-tool .sst-preview-stage { min-height: 0; padding: 24px 16px; }
     #spraga-signature-tool .sst-button { width: 100%; }
-    #spraga-signature-tool .sst-guide-steps { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
     #spraga-signature-tool * { transition: none !important; }
@@ -1097,7 +1100,7 @@ svg {
       </section>
     </div>
 
-    <div class="sst-column sst-column-preview">
+    <div class="sst-column">
       <section class="sst-panel" aria-labelledby="sst-preview-title">
         <div class="sst-preview-head">
           <h2 id="sst-preview-title"><svg class="sst-display" viewBox="0 0 2094 714" role="img" aria-label="PREVIEW"><path fill="currentColor" d="M24 0V714H142V490H170C302 490 319 399 319 327V163C319 91 302 0 170 0ZM201 347C201 375 193 390 170 390H142V99H170C193 99 201 114 201 142ZM650 517C650 436 629 411 595 396V389C635 377 650 340 650 262V141C650 70 640 0 508 0H355V714H473V435H500C523 435 532 443 532 495V581C532 632 534 686 547 714H670C653 683 650 638 650 576ZM532 286C532 327 524 336 501 336H473V99H501C524 99 532 114 532 142ZM899 0H697V714H899V615H815V399H888V300H815V99H899ZM1161 714 1248 0H1123L1084 521H1078L1038 0H913L1001 714ZM1393 714V0H1275V714ZM1643 0H1441V714H1643V615H1559V399H1632V300H1559V99H1643ZM1826 714 1870 321H1877L1923 714H2011L2090 0H1979L1948 360H1941L1902 0H1845L1808 360H1801L1769 0H1658L1739 714Z"/></svg></h2>
@@ -1123,18 +1126,17 @@ svg {
         <p class="sst-email-note">Your phone, website and social links will be clickable. If you change your details later, copy the signature again and paste it into Gmail.</p>
       </section>
 
+      <section class="sst-panel" aria-labelledby="sst-guide-title">
+        <div class="sst-panel-head"><h2 id="sst-guide-title"><svg class="sst-display" viewBox="0 0 4099 714" role="img" aria-label="INSTALL IN GMAIL"><path fill="currentColor" d="M142 714V0H24V714ZM298 714V311H306L377 714H484V0H373V366H366L298 0H190V714ZM669 723C759 723 813 660 813 542C813 447 775 378 700 302C651 250 631 230 631 158C631 116 644 91 667 91C690 91 699 111 699 143C699 168 693 196 681 217L797 231C806 203 812 175 812 134C812 43 752 -9 669 -9C581 -9 518 45 518 166C518 254 555 322 608 377C679 449 699 476 699 551C699 599 688 623 666 623C641 623 632 603 632 573C632 545 641 516 648 498L533 485C525 510 519 539 519 571C519 662 566 723 669 723ZM826 0V99H891V714H1009V99H1074V0ZM1387 714 1300 0H1140L1053 714H1178L1185 621H1255L1262 714ZM1216 193H1223L1248 522H1192ZM1532 0H1414V714H1611V615H1532ZM1759 0H1641V714H1838V615H1759ZM2120 714V0H2002V714ZM2276 714V311H2284L2355 714H2462V0H2351V366H2344L2276 0H2168V714ZM2825 402V580C2825 607 2817 623 2794 623C2772 623 2762 607 2762 580V134C2762 107 2773 91 2796 91C2817 91 2831 106 2831 140C2831 166 2822 200 2813 220L2929 234C2939 203 2945 169 2945 139C2945 45 2892 -9 2795 -9C2662 -9 2644 85 2644 157V560C2644 632 2662 723 2794 723C2927 723 2941 632 2941 560V300H2795V402ZM3084 714V259H3091L3139 714H3190L3238 259H3245V714H3343V0H3211L3169 358H3161L3118 0H2985V714ZM3703 714 3616 0H3456L3369 714H3494L3501 621H3571L3578 714ZM3532 193H3539L3564 522H3508ZM3848 714V0H3730V714ZM4014 0H3896V714H4093V615H4014Z"/></svg></h2></div>
+        <ol class="sst-guide-steps">
+          <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">1</span><h3>Fill in your details</h3><p>Name, position, phone and country.</p></li>
+          <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">2</span><h3>Choose colours</h3><p>Pick the colours you like.</p></li>
+          <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">3</span><h3>Copy signature</h3><p>Press the green Copy signature button.</p></li>
+          <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">4</span><h3>Paste into Gmail</h3><p>Settings → See all settings → Signature. Paste and save.</p></li>
+        </ol>
+        <p class="sst-guide-note">Always open the generator from the link your team shared with you.</p>
+      </section>
     </div>
-
-    <section class="sst-panel sst-guide" aria-labelledby="sst-guide-title">
-      <div class="sst-panel-head"><h2 id="sst-guide-title"><svg class="sst-display" viewBox="0 0 4099 714" role="img" aria-label="INSTALL IN GMAIL"><path fill="currentColor" d="M142 714V0H24V714ZM298 714V311H306L377 714H484V0H373V366H366L298 0H190V714ZM669 723C759 723 813 660 813 542C813 447 775 378 700 302C651 250 631 230 631 158C631 116 644 91 667 91C690 91 699 111 699 143C699 168 693 196 681 217L797 231C806 203 812 175 812 134C812 43 752 -9 669 -9C581 -9 518 45 518 166C518 254 555 322 608 377C679 449 699 476 699 551C699 599 688 623 666 623C641 623 632 603 632 573C632 545 641 516 648 498L533 485C525 510 519 539 519 571C519 662 566 723 669 723ZM826 0V99H891V714H1009V99H1074V0ZM1387 714 1300 0H1140L1053 714H1178L1185 621H1255L1262 714ZM1216 193H1223L1248 522H1192ZM1532 0H1414V714H1611V615H1532ZM1759 0H1641V714H1838V615H1759ZM2120 714V0H2002V714ZM2276 714V311H2284L2355 714H2462V0H2351V366H2344L2276 0H2168V714ZM2825 402V580C2825 607 2817 623 2794 623C2772 623 2762 607 2762 580V134C2762 107 2773 91 2796 91C2817 91 2831 106 2831 140C2831 166 2822 200 2813 220L2929 234C2939 203 2945 169 2945 139C2945 45 2892 -9 2795 -9C2662 -9 2644 85 2644 157V560C2644 632 2662 723 2794 723C2927 723 2941 632 2941 560V300H2795V402ZM3084 714V259H3091L3139 714H3190L3238 259H3245V714H3343V0H3211L3169 358H3161L3118 0H2985V714ZM3703 714 3616 0H3456L3369 714H3494L3501 621H3571L3578 714ZM3532 193H3539L3564 522H3508ZM3848 714V0H3730V714ZM4014 0H3896V714H4093V615H4014Z"/></svg></h2></div>
-      <ol class="sst-guide-steps">
-        <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">1</span><h3>Fill in your details</h3><p>Name, position, phone and country.</p></li>
-        <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">2</span><h3>Choose colours</h3><p>Pick the colours you like.</p></li>
-        <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">3</span><h3>Copy signature</h3><p>Press the green Copy signature button.</p></li>
-        <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">4</span><h3>Paste into Gmail</h3><p>Settings → See all settings → Signature. Paste and save.</p></li>
-      </ol>
-      <p class="sst-guide-note">Always open the generator from the link your team shared with you.</p>
-    </section>
   </main>
 </div>
 
