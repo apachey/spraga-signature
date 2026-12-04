@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Spraga Email Signature Generator</title>
+<meta name="description" content="Make your Spraga email signature and copy it into Gmail.">
+<link rel="icon" type="image/png" href="assets/v2-thumb-husk-greeny-96.png">
 <style>:root {
   color-scheme: light dark;
   background-color: transparent !important;
@@ -706,7 +708,7 @@ svg {
   #spraga-signature-tool {
     color-scheme: light;
     --ink: #366132;
-    --ink-muted: color-mix(in srgb, #366132 72%, #FFFFFF);
+    --ink-muted: #4A7046;
     --husk: #FFF478;
     --zest: #F8E006;
     --line: color-mix(in srgb, #366132 16%, #FFFFFF);
@@ -719,16 +721,20 @@ svg {
     color: var(--ink);
     background: #FFFFFF;
     font-family: "Inter", Arial, Helvetica, sans-serif;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     line-height: 1.5;
+    caret-color: var(--ink);
+    accent-color: var(--ink);
     -webkit-font-smoothing: antialiased;
   }
   #spraga-signature-tool * { box-sizing: border-box; }
   #spraga-signature-tool button,
   #spraga-signature-tool input,
   #spraga-signature-tool select { font: inherit; color: inherit; }
-  #spraga-signature-tool p { margin: 0; }
+  #spraga-signature-tool p { margin: 0; text-wrap: pretty; }
+  #spraga-signature-tool h2 { margin: 0; }
+  #spraga-signature-tool ::selection { color: var(--ink); background: var(--husk); }
   #spraga-signature-tool strong { font-weight: 600; }
 
   #spraga-signature-tool .sst-display { display: block; height: 20px; width: auto; overflow: visible; }
@@ -769,6 +775,7 @@ svg {
   #spraga-signature-tool .sst-optional,
   #spraga-signature-tool .sst-hint { color: var(--ink-muted); }
   #spraga-signature-tool .sst-optional { font-weight: 500; }
+  #spraga-signature-tool .sst-error { color: var(--danger); font-weight: 600; }
 
   #spraga-signature-tool .sst-control,
   #spraga-signature-tool .sst-rich-field {
@@ -785,7 +792,7 @@ svg {
     background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23366132' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
     cursor: pointer;
   }
-  #spraga-signature-tool .sst-control::placeholder { color: var(--ink-muted); opacity: 0.8; }
+  #spraga-signature-tool .sst-control::placeholder { color: var(--ink-muted); opacity: 1; }
   #spraga-signature-tool .sst-control:focus-visible,
   #spraga-signature-tool .sst-rich-editor:focus-visible,
   #spraga-signature-tool button:focus-visible {
@@ -803,8 +810,8 @@ svg {
   }
   #spraga-signature-tool .sst-format-button {
     display: inline-flex;
-    width: 32px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
     align-items: center;
     justify-content: center;
     padding: 0;
@@ -819,7 +826,6 @@ svg {
   #spraga-signature-tool .sst-rich-editor:empty::before {
     color: var(--ink-muted);
     content: attr(data-placeholder);
-    opacity: 0.8;
     pointer-events: none;
   }
   #spraga-signature-tool .sst-control.sst-is-invalid,
@@ -918,7 +924,8 @@ svg {
     border-radius: 999px;
   }
   #spraga-signature-tool .sst-segmented button {
-    padding: 6px 14px;
+    min-height: 40px;
+    padding: 8px 16px;
     background: transparent;
     border: 0;
     border-radius: 999px;
@@ -934,7 +941,6 @@ svg {
     background: #FFFFFF;
     border: 1px solid var(--line);
     border-radius: 16px;
-    transition: background 150ms ease;
   }
   #spraga-signature-tool .sst-preview-stage.is-dark { background: #1F1F1F; border-color: #1F1F1F; }
   #spraga-signature-tool .sst-mail-line { width: 100%; }
@@ -949,7 +955,8 @@ svg {
   #spraga-signature-tool .sst-mail-line span:nth-child(1) { width: 62%; }
   #spraga-signature-tool .sst-mail-line span:nth-child(2) { width: 44%; margin-bottom: 28px; }
   /* Theme colour behind the slices hides hairline seams when the preview is scaled down. */
-  #spraga-signature-tool .sst-signature-scale { width: 594px; transform-origin: left top; border-radius: 20px; }
+  #spraga-signature-tool .sst-signature-scale { width: 594px; transform-origin: left top; }
+  #spraga-signature-tool #sst-copy-area { width: 594px; border-radius: 20px; }
 
   #spraga-signature-tool .sst-actions {
     display: flex;
@@ -999,7 +1006,7 @@ svg {
     border-radius: 50%;
     font-weight: 600;
   }
-  #spraga-signature-tool .sst-guide-step h3 { margin: 0; font-size: 14px; font-weight: 600; }
+  #spraga-signature-tool .sst-guide-step h3 { margin: 0; font-size: 16px; font-weight: 600; text-wrap: balance; }
   #spraga-signature-tool .sst-guide-note { margin-top: 16px; color: var(--ink-muted); }
 
   @media (max-width: 960px) {
@@ -1022,26 +1029,29 @@ svg {
   }
   @media (hover: none) and (pointer: coarse) {
     #spraga-signature-tool button { touch-action: manipulation; }
+    #spraga-signature-tool .sst-format-button,
+    #spraga-signature-tool .sst-segmented button { min-width: 44px; min-height: 44px; }
   }
 </style>
 
 <div id="spraga-signature-tool">
   <header class="sst-hero">
-    <img class="sst-hero-logo" src="assets/husk-greeny-normal-logo.png" alt="Spraga" width="76" height="76">
+    <img class="sst-hero-logo" src="assets/v2-thumb-husk-greeny-160.png" alt="Spraga" width="76" height="76">
     <div class="sst-hero-text">
       <h1 style="margin:0"><svg class="sst-display" viewBox="0 0 4160 714" role="img" aria-label="EMAIL SIGNATURE"><path fill="currentColor" d="M226 0H24V714H226V615H142V399H215V300H142V99H226ZM361 714V259H368L416 714H467L515 259H522V714H620V0H488L446 358H438L395 0H262V714ZM980 714 893 0H733L646 714H771L778 621H848L855 714ZM809 193H816L841 522H785ZM1125 714V0H1007V714ZM1291 0H1173V714H1370V615H1291ZM1671 723C1761 723 1815 660 1815 542C1815 447 1777 378 1702 302C1653 250 1633 230 1633 158C1633 116 1646 91 1669 91C1692 91 1701 111 1701 143C1701 168 1695 196 1683 217L1799 231C1808 203 1814 175 1814 134C1814 43 1754 -9 1671 -9C1583 -9 1520 45 1520 166C1520 254 1557 322 1610 377C1681 449 1701 476 1701 551C1701 599 1690 623 1668 623C1643 623 1634 603 1634 573C1634 545 1643 516 1650 498L1535 485C1527 510 1521 539 1521 571C1521 662 1568 723 1671 723ZM1968 714V0H1850V714ZM2193 402V580C2193 607 2185 623 2162 623C2140 623 2130 607 2130 580V134C2130 107 2141 91 2164 91C2185 91 2199 106 2199 140C2199 166 2190 200 2181 220L2297 234C2307 203 2313 169 2313 139C2313 45 2260 -9 2163 -9C2030 -9 2012 85 2012 157V560C2012 632 2030 723 2162 723C2295 723 2309 632 2309 560V300H2163V402ZM2461 714V311H2469L2540 714H2647V0H2536V366H2529L2461 0H2353V714ZM3007 714 2920 0H2760L2673 714H2798L2805 621H2875L2882 714ZM2836 193H2843L2868 522H2812ZM2987 0V99H3052V714H3170V99H3235V0ZM3414 723C3546 723 3557 632 3557 560V0H3446V580C3446 607 3437 623 3414 623C3392 623 3383 607 3383 580V0H3265V560C3265 632 3282 723 3414 723ZM3899 517C3899 436 3878 411 3844 396V389C3884 377 3899 340 3899 262V141C3899 70 3889 0 3757 0H3604V714H3722V435H3749C3772 435 3781 443 3781 495V581C3781 632 3783 686 3796 714H3919C3902 683 3899 638 3899 576ZM3781 286C3781 327 3773 336 3750 336H3722V99H3750C3773 99 3781 114 3781 142ZM4148 0H3946V714H4148V615H4064V399H4137V300H4064V99H4148Z"/></svg></h1>
       <p>Fill in your details, pick your country and colours, then copy the signature into Gmail. The logo and Spraga links are added for you.</p>
     </div>
   </header>
 
-  <div class="sst-layout">
+  <main class="sst-layout">
     <div class="sst-column">
       <section class="sst-panel" aria-labelledby="sst-details-title">
-        <div class="sst-panel-head" id="sst-details-title"><svg class="sst-display" viewBox="0 0 3311 714" role="img" aria-label="YOUR DETAILS"><path fill="currentColor" d="M216 714V479L315 0H192L161 313H154L123 0H0L98 479V714ZM473 723C605 723 623 632 623 560V154C623 82 606 -9 473 -9C341 -9 323 82 323 154V560C323 632 341 723 473 723ZM473 623C451 623 441 606 441 580V134C441 108 451 91 473 91C496 91 505 108 505 134V580C505 606 496 623 473 623ZM815 723C947 723 958 632 958 560V0H847V580C847 607 838 623 815 623C793 623 784 607 784 580V0H666V560C666 632 683 723 815 723ZM1300 517C1300 436 1279 411 1245 396V389C1285 377 1300 340 1300 262V141C1300 70 1290 0 1158 0H1005V714H1123V435H1150C1173 435 1182 443 1182 495V581C1182 632 1184 686 1197 714H1320C1303 683 1300 638 1300 576ZM1182 286C1182 327 1174 336 1151 336H1123V99H1151C1174 99 1182 114 1182 142ZM1485 0V714H1631C1763 714 1781 623 1781 551V163C1781 91 1763 0 1631 0ZM1663 572C1663 600 1654 615 1631 615H1603V99H1631C1654 99 1663 114 1663 142ZM2027 0H1825V714H2027V615H1943V399H2016V300H1943V99H2027ZM2044 0V99H2109V714H2227V99H2292V0ZM2605 714 2518 0H2358L2271 714H2396L2403 621H2473L2480 714ZM2434 193H2441L2466 522H2410ZM2750 714V0H2632V714ZM2916 0H2798V714H2995V615H2916ZM3156 723C3246 723 3300 660 3300 542C3300 447 3262 378 3187 302C3138 250 3118 230 3118 158C3118 116 3131 91 3154 91C3177 91 3186 111 3186 143C3186 168 3180 196 3168 217L3284 231C3293 203 3299 175 3299 134C3299 43 3239 -9 3156 -9C3068 -9 3005 45 3005 166C3005 254 3042 322 3095 377C3166 449 3186 476 3186 551C3186 599 3175 623 3153 623C3128 623 3119 603 3119 573C3119 545 3128 516 3135 498L3020 485C3012 510 3006 539 3006 571C3006 662 3053 723 3156 723Z"/></svg></div>
+        <div class="sst-panel-head"><h2 id="sst-details-title"><svg class="sst-display" viewBox="0 0 3311 714" role="img" aria-label="YOUR DETAILS"><path fill="currentColor" d="M216 714V479L315 0H192L161 313H154L123 0H0L98 479V714ZM473 723C605 723 623 632 623 560V154C623 82 606 -9 473 -9C341 -9 323 82 323 154V560C323 632 341 723 473 723ZM473 623C451 623 441 606 441 580V134C441 108 451 91 473 91C496 91 505 108 505 134V580C505 606 496 623 473 623ZM815 723C947 723 958 632 958 560V0H847V580C847 607 838 623 815 623C793 623 784 607 784 580V0H666V560C666 632 683 723 815 723ZM1300 517C1300 436 1279 411 1245 396V389C1285 377 1300 340 1300 262V141C1300 70 1290 0 1158 0H1005V714H1123V435H1150C1173 435 1182 443 1182 495V581C1182 632 1184 686 1197 714H1320C1303 683 1300 638 1300 576ZM1182 286C1182 327 1174 336 1151 336H1123V99H1151C1174 99 1182 114 1182 142ZM1485 0V714H1631C1763 714 1781 623 1781 551V163C1781 91 1763 0 1631 0ZM1663 572C1663 600 1654 615 1631 615H1603V99H1631C1654 99 1663 114 1663 142ZM2027 0H1825V714H2027V615H1943V399H2016V300H1943V99H2027ZM2044 0V99H2109V714H2227V99H2292V0ZM2605 714 2518 0H2358L2271 714H2396L2403 621H2473L2480 714ZM2434 193H2441L2466 522H2410ZM2750 714V0H2632V714ZM2916 0H2798V714H2995V615H2916ZM3156 723C3246 723 3300 660 3300 542C3300 447 3262 378 3187 302C3138 250 3118 230 3118 158C3118 116 3131 91 3154 91C3177 91 3186 111 3186 143C3186 168 3180 196 3168 217L3284 231C3293 203 3299 175 3299 134C3299 43 3239 -9 3156 -9C3068 -9 3005 45 3005 166C3005 254 3042 322 3095 377C3166 449 3186 476 3186 551C3186 599 3175 623 3153 623C3128 623 3119 603 3119 573C3119 545 3128 516 3135 498L3020 485C3012 510 3006 539 3006 571C3006 662 3053 723 3156 723Z"/></svg></h2></div>
 
         <div class="sst-field">
           <label class="sst-label" for="sst-full-name">Full name <span class="sst-required" aria-hidden="true">*</span></label>
-          <input class="sst-control" id="sst-full-name" maxlength="160" placeholder="e.g. Firstname Lastname" autocomplete="off" aria-required="true">
+          <input class="sst-control" id="sst-full-name" maxlength="160" placeholder="e.g. Firstname Lastname" autocomplete="name" aria-required="true">
+          <p class="sst-error" id="sst-name-error" hidden>Add your full name.</p>
         </div>
 
         <div class="sst-field">
@@ -1053,9 +1063,10 @@ svg {
               <button class="sst-format-button" type="button" data-command="underline" aria-label="Underline" title="Underline"><u>U</u></button>
               <button class="sst-format-button" type="button" data-command="strikeThrough" aria-label="Strikethrough" title="Strikethrough"><s>S</s></button>
             </div>
-            <div class="sst-rich-editor" id="sst-role-editor" contenteditable="true" role="textbox" aria-label="Position, direction and country" aria-required="true" data-placeholder="e.g. Brand Director — France" spellcheck="false"></div>
+            <div class="sst-rich-editor" id="sst-role-editor" contenteditable="true" role="textbox" aria-label="Position, direction and country" aria-required="true" data-placeholder="e.g. Brand Director — France" spellcheck="false" aria-describedby="sst-role-hint"></div>
           </div>
-          <p class="sst-hint">Select text, then choose B, I, U or S to format it.</p>
+          <p class="sst-error" id="sst-role-error" hidden>Add your position.</p>
+          <p class="sst-hint" id="sst-role-hint">Select text, then choose B, I, U or S to format it.</p>
         </div>
 
         <div class="sst-field">
@@ -1065,13 +1076,13 @@ svg {
 
         <div class="sst-field">
           <label class="sst-label" for="sst-country">Country</label>
-          <select class="sst-control" id="sst-country"></select>
+          <select class="sst-control" id="sst-country" aria-describedby="sst-country-hint"></select>
           <p class="sst-hint" id="sst-country-hint" aria-live="polite"></p>
         </div>
       </section>
 
       <section class="sst-panel" aria-labelledby="sst-style-title">
-        <div class="sst-panel-head" id="sst-style-title"><svg class="sst-display" viewBox="0 0 2229 714" role="img" aria-label="COLOURS"><path fill="currentColor" d="M170 723C303 723 317 632 317 560V361L201 347V580C201 607 193 623 170 623C148 623 138 607 138 580V134C138 107 149 91 172 91C193 91 208 110 208 153C208 189 202 230 186 264L302 278C315 240 322 197 322 156C322 53 272 -9 171 -9C38 -9 20 85 20 157V560C20 632 38 723 170 723ZM507 723C639 723 657 632 657 560V154C657 82 640 -9 507 -9C375 -9 357 82 357 154V560C357 632 375 723 507 723ZM507 623C485 623 475 606 475 580V134C475 108 485 91 507 91C530 91 539 108 539 134V580C539 606 530 623 507 623ZM819 0H701V714H898V615H819ZM1063 723C1195 723 1213 632 1213 560V154C1213 82 1196 -9 1063 -9C931 -9 913 82 913 154V560C913 632 931 723 1063 723ZM1063 623C1041 623 1031 606 1031 580V134C1031 108 1041 91 1063 91C1086 91 1095 108 1095 134V580C1095 606 1086 623 1063 623ZM1405 723C1537 723 1548 632 1548 560V0H1437V580C1437 607 1428 623 1405 623C1383 623 1374 607 1374 580V0H1256V560C1256 632 1273 723 1405 723ZM1890 517C1890 436 1869 411 1835 396V389C1875 377 1890 340 1890 262V141C1890 70 1880 0 1748 0H1595V714H1713V435H1740C1763 435 1772 443 1772 495V581C1772 632 1774 686 1787 714H1910C1893 683 1890 638 1890 576ZM1772 286C1772 327 1764 336 1741 336H1713V99H1741C1764 99 1772 114 1772 142ZM2074 723C2164 723 2218 660 2218 542C2218 447 2180 378 2105 302C2056 250 2036 230 2036 158C2036 116 2049 91 2072 91C2095 91 2104 111 2104 143C2104 168 2098 196 2086 217L2202 231C2211 203 2217 175 2217 134C2217 43 2157 -9 2074 -9C1986 -9 1923 45 1923 166C1923 254 1960 322 2013 377C2084 449 2104 476 2104 551C2104 599 2093 623 2071 623C2046 623 2037 603 2037 573C2037 545 2046 516 2053 498L1938 485C1930 510 1924 539 1924 571C1924 662 1971 723 2074 723Z"/></svg><p>Choose the colours of your signature.</p></div>
+        <div class="sst-panel-head"><h2 id="sst-style-title"><svg class="sst-display" viewBox="0 0 2229 714" role="img" aria-label="COLOURS"><path fill="currentColor" d="M170 723C303 723 317 632 317 560V361L201 347V580C201 607 193 623 170 623C148 623 138 607 138 580V134C138 107 149 91 172 91C193 91 208 110 208 153C208 189 202 230 186 264L302 278C315 240 322 197 322 156C322 53 272 -9 171 -9C38 -9 20 85 20 157V560C20 632 38 723 170 723ZM507 723C639 723 657 632 657 560V154C657 82 640 -9 507 -9C375 -9 357 82 357 154V560C357 632 375 723 507 723ZM507 623C485 623 475 606 475 580V134C475 108 485 91 507 91C530 91 539 108 539 134V580C539 606 530 623 507 623ZM819 0H701V714H898V615H819ZM1063 723C1195 723 1213 632 1213 560V154C1213 82 1196 -9 1063 -9C931 -9 913 82 913 154V560C913 632 931 723 1063 723ZM1063 623C1041 623 1031 606 1031 580V134C1031 108 1041 91 1063 91C1086 91 1095 108 1095 134V580C1095 606 1086 623 1063 623ZM1405 723C1537 723 1548 632 1548 560V0H1437V580C1437 607 1428 623 1405 623C1383 623 1374 607 1374 580V0H1256V560C1256 632 1273 723 1405 723ZM1890 517C1890 436 1869 411 1835 396V389C1875 377 1890 340 1890 262V141C1890 70 1880 0 1748 0H1595V714H1713V435H1740C1763 435 1772 443 1772 495V581C1772 632 1774 686 1787 714H1910C1893 683 1890 638 1890 576ZM1772 286C1772 327 1764 336 1741 336H1713V99H1741C1764 99 1772 114 1772 142ZM2074 723C2164 723 2218 660 2218 542C2218 447 2180 378 2105 302C2056 250 2036 230 2036 158C2036 116 2049 91 2072 91C2095 91 2104 111 2104 143C2104 168 2098 196 2086 217L2202 231C2211 203 2217 175 2217 134C2217 43 2157 -9 2074 -9C1986 -9 1923 45 1923 166C1923 254 1960 322 2013 377C2084 449 2104 476 2104 551C2104 599 2093 623 2071 623C2046 623 2037 603 2037 573C2037 545 2046 516 2053 498L1938 485C1930 510 1924 539 1924 571C1924 662 1971 723 2074 723Z"/></svg></h2><p>Choose the colours of your signature.</p></div>
         <div class="sst-theme-grid" id="sst-theme-grid" role="group" aria-label="Colour themes"></div>
         <button class="sst-switch" id="sst-invert" type="button" aria-pressed="false">
           <span><span class="sst-label">Invert colours</span><br><span class="sst-hint" id="sst-invert-hint">Swap the background and text colours.</span></span>
@@ -1083,16 +1094,16 @@ svg {
     <div class="sst-column">
       <section class="sst-panel" aria-labelledby="sst-preview-title">
         <div class="sst-preview-head">
-          <div id="sst-preview-title"><svg class="sst-display" viewBox="0 0 2094 714" role="img" aria-label="PREVIEW"><path fill="currentColor" d="M24 0V714H142V490H170C302 490 319 399 319 327V163C319 91 302 0 170 0ZM201 347C201 375 193 390 170 390H142V99H170C193 99 201 114 201 142ZM650 517C650 436 629 411 595 396V389C635 377 650 340 650 262V141C650 70 640 0 508 0H355V714H473V435H500C523 435 532 443 532 495V581C532 632 534 686 547 714H670C653 683 650 638 650 576ZM532 286C532 327 524 336 501 336H473V99H501C524 99 532 114 532 142ZM899 0H697V714H899V615H815V399H888V300H815V99H899ZM1161 714 1248 0H1123L1084 521H1078L1038 0H913L1001 714ZM1393 714V0H1275V714ZM1643 0H1441V714H1643V615H1559V399H1632V300H1559V99H1643ZM1826 714 1870 321H1877L1923 714H2011L2090 0H1979L1948 360H1941L1902 0H1845L1808 360H1801L1769 0H1658L1739 714Z"/></svg></div>
+          <h2 id="sst-preview-title"><svg class="sst-display" viewBox="0 0 2094 714" role="img" aria-label="PREVIEW"><path fill="currentColor" d="M24 0V714H142V490H170C302 490 319 399 319 327V163C319 91 302 0 170 0ZM201 347C201 375 193 390 170 390H142V99H170C193 99 201 114 201 142ZM650 517C650 436 629 411 595 396V389C635 377 650 340 650 262V141C650 70 640 0 508 0H355V714H473V435H500C523 435 532 443 532 495V581C532 632 534 686 547 714H670C653 683 650 638 650 576ZM532 286C532 327 524 336 501 336H473V99H501C524 99 532 114 532 142ZM899 0H697V714H899V615H815V399H888V300H815V99H899ZM1161 714 1248 0H1123L1084 521H1078L1038 0H913L1001 714ZM1393 714V0H1275V714ZM1643 0H1441V714H1643V615H1559V399H1632V300H1559V99H1643ZM1826 714 1870 321H1877L1923 714H2011L2090 0H1979L1948 360H1941L1902 0H1845L1808 360H1801L1769 0H1658L1739 714Z"/></svg></h2>
           <div class="sst-segmented" role="group" aria-label="Mail background">
             <button type="button" data-mail="light" aria-pressed="true">Light mail</button>
             <button type="button" data-mail="dark" aria-pressed="false">Dark mail</button>
           </div>
         </div>
 
-        <div class="sst-preview-stage" id="sst-preview-stage">
+        <div class="sst-preview-stage" id="sst-preview-stage" role="img" aria-label="Preview of your signature">
           <div class="sst-mail-line" aria-hidden="true"><span></span><span></span></div>
-          <div class="sst-signature-scale" id="sst-signature-scale">
+          <div class="sst-signature-scale" id="sst-signature-scale" inert>
             <div id="sst-copy-area">
               <table id="sst-signature-table" role="presentation"></table>
             </div>
@@ -1107,7 +1118,7 @@ svg {
       </section>
 
       <section class="sst-panel" aria-labelledby="sst-guide-title">
-        <div class="sst-panel-head" id="sst-guide-title"><svg class="sst-display" viewBox="0 0 4099 714" role="img" aria-label="INSTALL IN GMAIL"><path fill="currentColor" d="M142 714V0H24V714ZM298 714V311H306L377 714H484V0H373V366H366L298 0H190V714ZM669 723C759 723 813 660 813 542C813 447 775 378 700 302C651 250 631 230 631 158C631 116 644 91 667 91C690 91 699 111 699 143C699 168 693 196 681 217L797 231C806 203 812 175 812 134C812 43 752 -9 669 -9C581 -9 518 45 518 166C518 254 555 322 608 377C679 449 699 476 699 551C699 599 688 623 666 623C641 623 632 603 632 573C632 545 641 516 648 498L533 485C525 510 519 539 519 571C519 662 566 723 669 723ZM826 0V99H891V714H1009V99H1074V0ZM1387 714 1300 0H1140L1053 714H1178L1185 621H1255L1262 714ZM1216 193H1223L1248 522H1192ZM1532 0H1414V714H1611V615H1532ZM1759 0H1641V714H1838V615H1759ZM2120 714V0H2002V714ZM2276 714V311H2284L2355 714H2462V0H2351V366H2344L2276 0H2168V714ZM2825 402V580C2825 607 2817 623 2794 623C2772 623 2762 607 2762 580V134C2762 107 2773 91 2796 91C2817 91 2831 106 2831 140C2831 166 2822 200 2813 220L2929 234C2939 203 2945 169 2945 139C2945 45 2892 -9 2795 -9C2662 -9 2644 85 2644 157V560C2644 632 2662 723 2794 723C2927 723 2941 632 2941 560V300H2795V402ZM3084 714V259H3091L3139 714H3190L3238 259H3245V714H3343V0H3211L3169 358H3161L3118 0H2985V714ZM3703 714 3616 0H3456L3369 714H3494L3501 621H3571L3578 714ZM3532 193H3539L3564 522H3508ZM3848 714V0H3730V714ZM4014 0H3896V714H4093V615H4014Z"/></svg></div>
+        <div class="sst-panel-head"><h2 id="sst-guide-title"><svg class="sst-display" viewBox="0 0 4099 714" role="img" aria-label="INSTALL IN GMAIL"><path fill="currentColor" d="M142 714V0H24V714ZM298 714V311H306L377 714H484V0H373V366H366L298 0H190V714ZM669 723C759 723 813 660 813 542C813 447 775 378 700 302C651 250 631 230 631 158C631 116 644 91 667 91C690 91 699 111 699 143C699 168 693 196 681 217L797 231C806 203 812 175 812 134C812 43 752 -9 669 -9C581 -9 518 45 518 166C518 254 555 322 608 377C679 449 699 476 699 551C699 599 688 623 666 623C641 623 632 603 632 573C632 545 641 516 648 498L533 485C525 510 519 539 519 571C519 662 566 723 669 723ZM826 0V99H891V714H1009V99H1074V0ZM1387 714 1300 0H1140L1053 714H1178L1185 621H1255L1262 714ZM1216 193H1223L1248 522H1192ZM1532 0H1414V714H1611V615H1532ZM1759 0H1641V714H1838V615H1759ZM2120 714V0H2002V714ZM2276 714V311H2284L2355 714H2462V0H2351V366H2344L2276 0H2168V714ZM2825 402V580C2825 607 2817 623 2794 623C2772 623 2762 607 2762 580V134C2762 107 2773 91 2796 91C2817 91 2831 106 2831 140C2831 166 2822 200 2813 220L2929 234C2939 203 2945 169 2945 139C2945 45 2892 -9 2795 -9C2662 -9 2644 85 2644 157V560C2644 632 2662 723 2794 723C2927 723 2941 632 2941 560V300H2795V402ZM3084 714V259H3091L3139 714H3190L3238 259H3245V714H3343V0H3211L3169 358H3161L3118 0H2985V714ZM3703 714 3616 0H3456L3369 714H3494L3501 621H3571L3578 714ZM3532 193H3539L3564 522H3508ZM3848 714V0H3730V714ZM4014 0H3896V714H4093V615H4014Z"/></svg></h2></div>
         <ol class="sst-guide-steps">
           <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">1</span><h3>Fill in your details</h3><p>Name, position, phone and country.</p></li>
           <li class="sst-guide-step"><span class="sst-guide-number" aria-hidden="true">2</span><h3>Choose colours</h3><p>Pick the colours you like.</p></li>
@@ -1117,7 +1128,7 @@ svg {
         <p class="sst-guide-note">Always open the generator from the link your team shared with you.</p>
       </section>
     </div>
-  </div>
+  </main>
 </div>
 
 <script type="module">
@@ -1305,6 +1316,10 @@ svg {
       roleField.classList.toggle("sst-is-invalid", missingRole);
       nameInput.setAttribute("aria-invalid", String(missingName));
       roleEditor.setAttribute("aria-invalid", String(missingRole));
+      el("sst-name-error").hidden = !missingName;
+      el("sst-role-error").hidden = !missingRole;
+      nameInput.setAttribute("aria-describedby", missingName ? "sst-name-error" : "");
+      roleEditor.setAttribute("aria-describedby", (missingRole ? "sst-role-error " : "") + "sst-role-hint");
 
       if (!missingName && !missingRole) {
         setStatus("");
@@ -1334,7 +1349,7 @@ svg {
       root.querySelectorAll("[data-theme]").forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.theme === selectedTheme));
       });
-      el("sst-signature-scale").style.background = theme.transparent ? "transparent" : (inverted ? theme.foreground : theme.background);
+      el("sst-copy-area").style.background = theme.transparent ? "transparent" : (inverted ? theme.foreground : theme.background);
       const invert = el("sst-invert");
       invert.disabled = Boolean(theme.transparent);
       invert.setAttribute("aria-pressed", String(inverted));
@@ -1366,7 +1381,7 @@ svg {
         swatch.className = "sst-theme-swatch" + (theme.transparent ? " is-transparent" : "");
         if (!theme.transparent) swatch.style.background = theme.background;
         const logo = document.createElement("img");
-        logo.src = "assets/" + key + (theme.transparent ? "" : "-normal") + "-logo.png";
+        logo.src = "assets/v2-thumb-" + key + "-96.png";
         logo.alt = "";
         logo.width = 34;
         logo.height = 34;
