@@ -1264,10 +1264,10 @@ svg {
       });
       table.appendChild(columns);
       table.signatureKey = key;
-      table.signaturePlainText = [name, role, phone, links.website.href, links.instagram.href, links.linkedin.href].filter(Boolean).join("\n");
+      table.signaturePlainText = [name, role, phone, links.website?.href, links.instagram.href, links.linkedin.href].filter(Boolean).join("\n");
       const contacts = [
         ...(phone ? [{ kind: "phone", text: phone, href: phoneHref(phone) }] : []),
-        { kind: "website", ...links.website },
+        ...(links.website ? [{ kind: "website", ...links.website }] : []),
         { kind: "instagram", ...links.instagram },
         { kind: "linkedin", ...links.linkedin }
       ];
@@ -1294,7 +1294,7 @@ svg {
         return td;
       }
       const top = table.insertRow();
-      cell(top, "left", "Spraga", {}, links.website.href).rowSpan = 4;
+      cell(top, "left", "Spraga", {}, links.website?.href).rowSpan = 4;
       cell(top, "header", name + (role ? " — " + role : ""), { n: name, r: JSON.stringify(runs.length ? runs : [{ text: "POSITION / DIRECTION / COUNTRY" }]) }).colSpan = 2;
       for (let row = 0; row < 2; row++) {
         const tr = table.insertRow();
@@ -1374,9 +1374,9 @@ svg {
     function updateCountry() {
       const country = COUNTRIES[selectedCountry];
       const links = countryLinks(selectedCountry);
-      const missing = ["website", "instagram"].filter(kind => !country[kind]);
-      el("sst-country-hint").textContent = "Your links: " + links.website.text + " · " + links.instagram.text
-        + (missing.length ? ". For now, the French " + missing.map(kind => kind === "instagram" ? "Instagram" : kind).join(" and ") + " is used." : "");
+      el("sst-country-hint").textContent = "Your links: " + [links.website?.text, links.instagram.text].filter(Boolean).join(" · ") + "."
+        + (country.instagram ? "" : " For now, the French Instagram is used.")
+        + (links.website ? "" : " No website for this country yet, so it is left out.");
       refreshPreview();
     }
 

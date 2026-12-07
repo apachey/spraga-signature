@@ -20,7 +20,7 @@ _Last updated: 2026-12-04._
   real HTTPS copy puts 7 absolute v2 image URLs and the market links on the clipboard, no console errors.
 - Polish pass (axe 0 violations at 1440/320 px; Lighthouse a11y 100, best practices 100, performance 99, 276 KiB).
 - Spec: `docs/SPEC-v2.md`. `IMAGE_VERSION = "2"`; v1 renderer and all v1 assets untouched (98/98 slices byte-identical to before).
-- `signature-config.js`: `THEMES_V2` (guideline colour names), `COUNTRIES` + `countryLinks()` (France fallback), `LINKEDIN`.
+- `signature-config.js`: `THEMES_V2` (guideline colour names), `COUNTRIES` + `countryLinks()` (website only for markets that have one, today France; Instagram falls back to France), `LINKEDIN`.
 - Renderer v2: Inter (Medium/SemiBold, OFL, `fonts/`), recoloured logos (`tools/make-v2-logos.py`), Magnific contact icons as tinted masks
   (`assets/v2-contact-*.png`, `tools/make-v2-icons.py`, vector masters in `tools/contact-icons/`), `t` = market label for website/Instagram.
 - Page: white, Greeny/Husk, Seriguela headings as SVG outlines (`tools/seriguela-svg.py`, font not in repo), market select,

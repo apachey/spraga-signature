@@ -9,7 +9,7 @@ ONE-TIME SETUP (administrator only)
 
 VERSION 2 (current generator)
 * Themes: Nectar / Pit, Husk / Greeny, Zest / Greeny, Husk / Umber (Brand and Accent pairs with at least 4.5:1 contrast) and Transparent / Amber (no background; reads on light and dark mail). Colour names follow the Spraga guidelines.
-* Markets: the website and Instagram depend on the market chosen in the generator; LinkedIn is shared. Edit COUNTRIES in signature-config.js when a market gets its own address. Until then, the French address is used. Labels must be uppercase handles (A-Z, 0-9, @ . _ -), up to 40 characters.
+* Markets: the website and Instagram depend on the market chosen in the generator; LinkedIn is shared. Edit COUNTRIES in signature-config.js when a market gets its own address. A market without a website (website: null; today every market except France) gets no website line: the other contacts move up and the logo is not linked. A market without its own Instagram uses the French one. Labels must be uppercase handles (A-Z, 0-9, @ . _ -), up to 40 characters.
 * Contact icons were generated in Magnific with the same recipe as the guideline icons, then vectorized (tools/contact-icons/). Rebuild the 16 px masks with python3 tools/make-v2-icons.py --force.
 * Headings use Seriguela Bold as SVG outlines (tools/seriguela-svg.py). The font file is licensed to Spraga but is not stored in this repository.
 * Version 1 (flavour themes) still renders unchanged for signatures installed before version 2; it is no longer offered in the generator.

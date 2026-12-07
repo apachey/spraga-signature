@@ -127,14 +127,18 @@ test("version 2: only Brand/Accent themes, every pair at least 4.5:1", () => {
   }
 });
 
-test("version 2: market links fall back to France and labels are validated", async () => {
+test("version 2: markets without a site have no website; Instagram falls back to France; labels are validated", async () => {
   for (const code of Object.keys(COUNTRIES)) {
     const links = countryLinks(code);
+    assert.equal(Boolean(links.website), Boolean(COUNTRIES[code].website), code + " website");
     for (const kind of ["website", "instagram"]) {
+      if (!links[kind]) continue;
       assert.match(links[kind].text, /^[A-Z0-9@._-]{1,40}$/, code + " " + kind);
       assert.match(links[kind].href, /^https:\/\//, code + " " + kind);
     }
   }
+  assert.equal(countryLinks("fr").website.href, "https://spraga.fr");
+  for (const code of ["de", "ua", "cz", "pt", "es"]) assert.equal(countryLinks(code).website, null, code);
   assert.deepEqual(countryLinks("unknown"), countryLinks("fr"));
   for (const parameters of [
     { c: "website", t: "<b>x</b>" }, { c: "instagram", t: "spraga.de" }, { c: "website", t: "X".repeat(41) },
