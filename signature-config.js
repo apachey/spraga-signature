@@ -26,12 +26,14 @@ export const THEMES_V2 = {
 
 export const DEFAULT_THEME_V2 = "husk-greeny";
 
-// Website and Instagram per market; LinkedIn is shared. A null value falls back
-// to France until the team provides the market's own address.
+// Website and Instagram per market; LinkedIn is shared.
+// website: null = the market has no site yet, so the signature shows no website line
+// (the other contacts move up and the logo is not linked). Add the market's site here
+// when it exists. instagram: null falls back to the French Instagram for now.
 export const COUNTRIES = {
   fr: { label: "France", website: { text: "SPRAGA.FR", href: "https://spraga.fr" }, instagram: { text: "@SPRAGA.FR", href: "https://www.instagram.com/spraga.fr/" } },
   de: { label: "Germany", website: null, instagram: { text: "@SPRAGA.DE", href: "https://www.instagram.com/spraga.de/" } },
-  ua: { label: "Ukraine", website: { text: "SPRAGA.UA", href: "https://spraga.ua" }, instagram: null },
+  ua: { label: "Ukraine", website: null, instagram: null },
   cz: { label: "Czech Republic", website: null, instagram: null },
   pt: { label: "Portugal", website: null, instagram: null },
   es: { label: "Spain", website: null, instagram: null }
@@ -43,7 +45,7 @@ export function countryLinks(code) {
   const country = COUNTRIES[code] || COUNTRIES[DEFAULT_COUNTRY];
   const fallback = COUNTRIES[DEFAULT_COUNTRY];
   return {
-    website: country.website || fallback.website,
+    website: country.website || null,
     instagram: country.instagram || fallback.instagram,
     linkedin: LINKEDIN
   };
