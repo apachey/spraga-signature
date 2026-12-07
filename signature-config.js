@@ -64,3 +64,11 @@ export const PARTS = {
   contact3: { x: 292, y: 93, width: 302, height: 20 },
   footer: { x: 148, y: 113, width: 446, height: 34 }
 };
+// Version 2 only: contacts in one column (used when the market has no website).
+// Each contact gets a full-width row; with three rows the bottom padding shrinks to footerShort.
+export const COLUMN_PARTS = {
+  row0: { x: 148, y: 73, width: 446, height: 20 },
+  row1: { x: 148, y: 93, width: 446, height: 20 },
+  row2: { x: 148, y: 113, width: 446, height: 20 },
+  footerShort: { x: 148, y: 133, width: 446, height: 14 }
+};

@@ -1143,7 +1143,7 @@ svg {
 </div>
 
 <script type="module">
-  import { THEMES_V2 as THEMES, DEFAULT_THEME_V2, COUNTRIES, DEFAULT_COUNTRY, countryLinks, PARTS, IMAGE_VERSION } from "./signature-config.js";
+  import { THEMES_V2 as THEMES, DEFAULT_THEME_V2, COUNTRIES, DEFAULT_COUNTRY, countryLinks, PARTS, COLUMN_PARTS, IMAGE_VERSION } from "./signature-config.js";
   (() => {
     const root = document.getElementById("spraga-signature-tool");
     if (!root) return;
@@ -1272,7 +1272,7 @@ svg {
         { kind: "linkedin", ...links.linkedin }
       ];
       function cell(row, partName, alt, options = {}, href) {
-        const part = PARTS[partName];
+        const part = PARTS[partName] || COLUMN_PARTS[partName];
         const td = row.insertCell();
         td.setAttribute("width", part.width);
         td.setAttribute("height", part.height);
@@ -1294,20 +1294,24 @@ svg {
         return td;
       }
       const top = table.insertRow();
-      cell(top, "left", "Spraga", {}, links.website?.href).rowSpan = 4;
+      // No website: contacts stack in one column (one full-width row each) instead of a 2x2 grid.
+      const column = !links.website;
+      const contactOptions = contact => ({
+        c: contact?.kind || "empty", ...(contact?.kind === "phone" ? { p: phone } : {}),
+        ...(["website", "instagram"].includes(contact?.kind) ? { t: contact.text } : {})
+      });
+      cell(top, "left", "Spraga", {}, links.website?.href).rowSpan = column ? contacts.length + 2 : 4;
       cell(top, "header", name + (role ? " — " + role : ""), { n: name, r: JSON.stringify(runs.length ? runs : [{ text: "POSITION / DIRECTION / COUNTRY" }]) }).colSpan = 2;
-      for (let row = 0; row < 2; row++) {
-        const tr = table.insertRow();
-        for (let column = 0; column < 2; column++) {
-          const slot = row * 2 + column;
-          const contact = contacts[slot];
-          cell(tr, "contact" + slot, contact?.text || "", {
-            c: contact?.kind || "empty", ...(contact?.kind === "phone" ? { p: phone } : {}),
-            ...(["website", "instagram"].includes(contact?.kind) ? { t: contact.text } : {})
-          }, contact?.href);
+      if (column) {
+        contacts.forEach((contact, index) => { cell(table.insertRow(), "row" + index, contact.text, contactOptions(contact), contact.href).colSpan = 2; });
+        cell(table.insertRow(), contacts.length > 2 ? "footerShort" : "footer", "").colSpan = 2;
+      } else {
+        for (let row = 0; row < 2; row++) {
+          const tr = table.insertRow();
+          for (let slot = row * 2; slot < row * 2 + 2; slot++) cell(tr, "contact" + slot, contacts[slot]?.text || "", contactOptions(contacts[slot]), contacts[slot]?.href);
         }
+        cell(table.insertRow(), "footer", "").colSpan = 2;
       }
-      cell(table.insertRow(), "footer", "").colSpan = 2;
       current.replaceWith(table);
       return table;
     }

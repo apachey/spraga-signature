@@ -152,3 +152,20 @@ test("version 2: markets without a site have no website; Instagram falls back to
   const version1 = await GET(request({ theme: "husk-greeny" }));
   assert.equal(version1.status, 400, "version 1 keeps its own theme list");
 });
+
+test("version 2: column layout parts render for v2 only and add up to the signature height", async () => {
+  const { COLUMN_PARTS } = await import("../signature-config.js");
+  assert.equal(COLUMN_PARTS.row0.y, PARTS.contact0.y);
+  assert.equal(COLUMN_PARTS.footerShort.y + COLUMN_PARTS.footerShort.height, 147);
+  assert.equal(COLUMN_PARTS.row1.y + COLUMN_PARTS.row1.height, PARTS.footer.y);
+  for (const [part, extra] of [["row0", { c: "phone", p: "+380 67 123 45 67" }], ["row1", { c: "instagram", t: "@SPRAGA.FR" }], ["row2", { c: "linkedin" }], ["footerShort", {}]]) {
+    const response = await GET(requestV2({ part, ...extra }));
+    assert.equal(response.status, 200, part);
+    const image = await loadImage(Buffer.from(await response.arrayBuffer()));
+    assert.equal(image.width, COLUMN_PARTS[part].width * 2, part);
+    assert.equal(image.height, COLUMN_PARTS[part].height * 2, part);
+  }
+  const v1 = await GET(request({ part: "row0" }));
+  assert.equal((await GET(request({ part: "contact0" }))).status, 200);
+  assert.equal(v1.status, 400);
+});
